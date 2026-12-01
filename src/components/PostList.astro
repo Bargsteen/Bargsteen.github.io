@@ -22,14 +22,16 @@ const month = (d: Date) => d.toLocaleDateString('en-GB', { month: 'short', day: 
         <ol>
           {ps.map((p) => (
             <li>
-              <time class="mono" datetime={isoDate(p.data.date)}>
-                {month(p.data.date)}
-              </time>
-              <div>
-                <a href={postUrl(p)}>{p.data.title}</a>
-                <p class="excerpt">{describe(p, 140)}</p>
-                {tagsOf(p).length > 0 && <p class="mono tags">{tagsOf(p).join(' · ')}</p>}
-              </div>
+              <a class="card" href={postUrl(p)}>
+                <time class="mono" datetime={isoDate(p.data.date)}>
+                  {month(p.data.date)}
+                </time>
+                <span class="body">
+                  <span class="title">{p.data.title}</span>
+                  <span class="excerpt">{describe(p, 140)}</span>
+                  {tagsOf(p).length > 0 && <span class="mono tags">{tagsOf(p).join(' · ')}</span>}
+                </span>
+              </a>
             </li>
           ))}
         </ol>
@@ -65,18 +67,44 @@ const month = (d: Date) => d.toLocaleDateString('en-GB', { month: 'short', day: 
   }
   ol {
     list-style: none;
+    /* Pull the padded cards back so their text keeps the column's alignment. */
+    margin: -16px -18px 0;
   }
   li {
+    margin-bottom: 6px;
+  }
+  .card {
     display: grid;
     grid-template-columns: 64px 1fr;
     gap: 16px;
-    padding: 0 0 26px;
+    padding: 16px 18px 18px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .card:hover,
+  .card:focus-visible {
+    background: rgba(180, 86, 53, 0.06);
+  }
+  .card:hover .title,
+  .card:focus-visible .title {
+    color: var(--wall-deep);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .body {
+    display: block;
+  }
+  .excerpt,
+  .tags {
+    display: block;
   }
   time {
     color: var(--ink-faint);
     padding-top: 8px;
   }
-  li a {
+  .title {
+    display: block;
     font-family: var(--display);
     font-weight: 400;
     font-size: 25px;
@@ -84,13 +112,6 @@ const month = (d: Date) => d.toLocaleDateString('en-GB', { month: 'short', day: 
     letter-spacing: -0.01em;
     text-decoration: none;
     font-variation-settings: 'opsz' 48;
-  }
-  li a:hover,
-  li a:focus-visible {
-    color: var(--wall-deep);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 4px;
   }
   .excerpt {
     margin-top: 6px;
@@ -111,14 +132,18 @@ const month = (d: Date) => d.toLocaleDateString('en-GB', { month: 'short', day: 
       font-size: 36px;
       margin-bottom: 18px;
     }
-    li {
+    ol {
+      margin: -12px -12px 0;
+    }
+    .card {
       grid-template-columns: 1fr;
       gap: 4px;
+      padding: 12px 12px 14px;
     }
     time {
       padding-top: 0;
     }
-    li a {
+    .title {
       font-size: 22px;
     }
   }
