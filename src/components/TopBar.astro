@@ -23,23 +23,45 @@ const { class: className, withAbout = false } = Astro.props;
   .topbar {
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
-    gap: 16px;
+    align-items: center;
+    gap: 8px;
+    /* Pull the padded hit areas back so the text still lines up with the page edge. */
+    margin-inline: -12px;
   }
   a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: 999px;
     text-decoration: none;
-    opacity: 0.78;
-    transition: opacity 0.15s;
+    opacity: 0.85;
+    transition:
+      opacity 0.15s,
+      background-color 0.15s;
   }
   a:hover,
   a:focus-visible {
     opacity: 1;
+    background: rgba(244, 236, 224, 0.18);
+  }
+  a:focus-visible {
+    outline: 1px solid rgba(244, 236, 224, 0.7);
+    outline-offset: 0;
   }
   .home {
-    opacity: 0.9;
+    opacity: 0.95;
   }
   nav {
     display: flex;
-    gap: clamp(14px, 2vw, 24px);
+    gap: 2px;
+  }
+  @media (max-width: 420px) {
+    .topbar {
+      margin-inline: -8px;
+    }
+    a {
+      padding: 0 8px;
+    }
   }
 </style>

@@ -109,18 +109,54 @@ type Props = BaseProps;
   }
   .foot-links {
     grid-column: 1 / -1;
+    position: relative;
     display: flex;
     flex-wrap: wrap;
-    gap: 10px 24px;
-    padding-top: 20px;
+    gap: 2px;
+    padding-top: 12px;
+    /* Same pill hit areas as the top bar, pulled back so the text aligns with the edge. */
+    margin-inline: -12px;
+  }
+  .foot-links::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 12px;
+    right: 12px;
     border-top: 1px solid rgba(244, 236, 224, 0.2);
   }
   .foot-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: 999px;
     text-decoration: none;
-    opacity: 0.75;
+    opacity: 0.85;
+    transition:
+      opacity 0.15s,
+      background-color 0.15s;
   }
-  .foot-links a:hover {
+  .foot-links a:hover,
+  .foot-links a:focus-visible {
     opacity: 1;
+    background: rgba(244, 236, 224, 0.18);
+  }
+  .foot-links a:focus-visible {
+    outline: 1px solid rgba(244, 236, 224, 0.7);
+    outline-offset: 0;
+  }
+  @media (max-width: 420px) {
+    .foot-links {
+      margin-inline: -8px;
+    }
+    .foot-links::before {
+      left: 8px;
+      right: 8px;
+    }
+    .foot-links a {
+      padding: 0 8px;
+    }
   }
   @media (max-width: 640px) {
     .foot-inner {
