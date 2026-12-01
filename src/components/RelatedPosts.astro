@@ -57,9 +57,6 @@ const { posts } = Astro.props;
     text-decoration: none;
     transition: background 0.2s;
   }
-  li:first-child a {
-    padding-left: 0;
-  }
   a:hover,
   a:focus-visible {
     background: rgba(180, 86, 53, 0.06);
@@ -92,9 +89,8 @@ const { posts } = Astro.props;
       border-left: 0;
       border-top: 1px solid var(--paper-edge);
     }
-    a,
-    li:first-child a {
-      padding: 18px 0 20px;
+    a {
+      padding: 18px 16px 20px;
     }
   }
 </style>
