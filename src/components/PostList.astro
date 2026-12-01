@@ -1,0 +1,125 @@
+---
+import { type Post, postUrl, tagsOf, isoDate, describe } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+}
+const { posts } = Astro.props;
+
+const years = new Map<number, Post[]>();
+for (const post of posts) {
+  const y = post.data.date.getUTCFullYear();
+  years.set(y, [...(years.get(y) ?? []), post]);
+}
+const month = (d: Date) => d.toLocaleDateString('en-GB', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+---
+
+<div class="list">
+  {
+    [...years].map(([year, ps]) => (
+      <section class="year">
+        <h2>{year}</h2>
+        <ol>
+          {ps.map((p) => (
+            <li>
+              <time class="mono" datetime={isoDate(p.data.date)}>
+                {month(p.data.date)}
+              </time>
+              <div>
+                <a href={postUrl(p)}>{p.data.title}</a>
+                <p class="excerpt">{describe(p, 140)}</p>
+                {tagsOf(p).length > 0 && <p class="mono tags">{tagsOf(p).join(' · ')}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .list {
+    max-width: 880px;
+    margin: 0 auto;
+  }
+  .year {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 0 32px;
+    padding: 28px 0 8px;
+    border-top: 1px solid var(--paper-edge);
+  }
+  .year:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  h2 {
+    font-family: var(--display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 44px;
+    line-height: 1;
+    color: var(--wall);
+    letter-spacing: -0.02em;
+  }
+  ol {
+    list-style: none;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 16px;
+    padding: 0 0 26px;
+  }
+  time {
+    color: var(--ink-faint);
+    padding-top: 8px;
+  }
+  li a {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 25px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    font-variation-settings: 'opsz' 48;
+  }
+  li a:hover,
+  li a:focus-visible {
+    color: var(--wall-deep);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .excerpt {
+    margin-top: 6px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    max-width: 60ch;
+  }
+  .tags {
+    margin-top: 8px;
+    color: var(--wall-deep);
+    font-size: 10.5px;
+  }
+  @media (max-width: 640px) {
+    .year {
+      grid-template-columns: 1fr;
+    }
+    h2 {
+      font-size: 36px;
+      margin-bottom: 18px;
+    }
+    li {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+    time {
+      padding-top: 0;
+    }
+    li a {
+      font-size: 22px;
+    }
+  }
+</style>

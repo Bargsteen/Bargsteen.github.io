@@ -1,0 +1,96 @@
+---
+import { render } from 'astro:content';
+import Blog from '../../layouts/Blog.astro';
+import RelatedPosts from '../../components/RelatedPosts.astro';
+import AuthorBox from '../../components/AuthorBox.astro';
+import { publishedPosts, relatedPosts, isMisadventure, postUrl, tagsOf, describe, isoDate, displayDate, type Post } from '../../lib/posts';
+import { SITE, PERSON_ID, absolute } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const all = await publishedPosts();
+  return all.map((post) => ({ params: { slug: post.id }, props: { post, related: relatedPosts(post, all) } }));
+}
+
+interface Props {
+  post: Post;
+  related: Post[];
+}
+const { post, related } = Astro.props;
+const { Content } = await render(post);
+const tags = tagsOf(post);
+const description = describe(post);
+const hidden = isMisadventure(post);
+
+const blogPosting = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description,
+  datePublished: post.data.date.toISOString(),
+  inLanguage: 'en',
+  url: absolute(postUrl(post)),
+  mainEntityOfPage: absolute(postUrl(post)),
+  image: absolute(SITE.ogImage),
+  keywords: tags,
+  author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.name, url: `${SITE.url}/` },
+};
+---
+
+<Blog
+  title={`${post.data.title} · Kasper Bargsteen`}
+  description={description}
+  ogType="article"
+  publishedTime={post.data.date}
+  noindex={hidden}
+  jsonLd={blogPosting}
+>
+  <Fragment slot="hero">
+    <p class="mono meta">
+      <time datetime={isoDate(post.data.date)}>{displayDate(post.data.date)}</time>
+      {tags.length > 0 && <span class="tags">{tags.join(' · ')}</span>}
+    </p>
+    <h1 class="page-title post-title">{post.data.title}</h1>
+    {post.data.subtitle && <p class="page-lede">{post.data.subtitle}</p>}
+  </Fragment>
+  <article class="prose">
+    <Content />
+  </article>
+  <div class="after">
+    <AuthorBox />
+    <RelatedPosts posts={related} />
+    <p class="mono back">
+      <a href={hidden ? '/arkiv/' : '/posts/'}>← {hidden ? 'All misadventures' : 'All posts'}</a>
+    </p>
+  </div>
+</Blog>
+
+<style>
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-bottom: 22px;
+    opacity: 0.85;
+  }
+  .post-title {
+    font-size: clamp(40px, 6.4vw, 88px);
+    max-width: 20ch;
+  }
+  .after {
+    display: grid;
+    gap: clamp(48px, 6vw, 72px);
+    margin-top: clamp(56px, 7vw, 88px);
+  }
+  .back {
+    max-width: 1008px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .back a {
+    color: var(--wall-deep);
+    text-decoration: none;
+  }
+  .back a:hover {
+    text-decoration: underline;
+  }
+</style>

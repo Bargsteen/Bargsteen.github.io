@@ -1,13 +1,13 @@
-# Bargsteen.com
+# bargsteen.com
 
-## Setup
+Kasper Bargsteen's personal site. Astro, static output, deployed to GitHub Pages from `master`.
 
-Install dependencies:
 ```
-yarn
+pnpm install
+pnpm dev      # http://localhost:4321
+pnpm build    # type-check + build to dist/
 ```
 
-Run with:
-```
-yarn start
-```
+- Front page: `src/pages/index.astro`
+- Posts: `src/content/posts/*.md` (`draft: true` keeps a post unpublished)
+- Static files served verbatim (images, `sdu/`, `CNAME`, `robots.txt`): `public/`

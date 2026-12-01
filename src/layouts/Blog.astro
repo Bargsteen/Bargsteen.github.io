@@ -1,0 +1,133 @@
+---
+import '../styles/prose.css';
+import Base from './Base.astro';
+import TopBar from '../components/TopBar.astro';
+import { SITE } from '../lib/site';
+
+type BaseProps = Omit<import('astro/types').ComponentProps<typeof Base>, 'lang' | 'bodyClass'>;
+type Props = BaseProps;
+
+---
+
+<Base {...Astro.props} lang="en" bodyClass="blog">
+  <div class="band">
+    <div class="band-inner">
+      <TopBar withAbout />
+      <div class="hero">
+        <slot name="hero" />
+      </div>
+    </div>
+  </div>
+  <main class="page">
+    <slot />
+  </main>
+  <footer class="foot">
+    <div class="foot-inner">
+      <p class="foot-who">
+        <a href="/">Kasper <em>Bargsteen</em></a>
+        <span>AI engineer and co-founder of Uerstattelig.</span>
+      </p>
+      <a class="foot-cta" href={SITE.uerstattelig}>Go to Uerstattelig.ai <span aria-hidden="true">→</span></a>
+      <nav class="mono foot-links">
+        <a href="/posts/">Blog</a>
+        <a href="/about/">About</a>
+        <a href={`mailto:${SITE.email}`} title={SITE.email}>Email</a>
+        <a href="/feed/feed.xml">RSS</a>
+        <a href={SITE.linkedin}>LinkedIn</a>
+        <a href={SITE.github}>GitHub</a>
+      </nav>
+    </div>
+  </footer>
+</Base>
+
+<style>
+  .band {
+    background: var(--wall);
+    color: var(--cream);
+    background-image: linear-gradient(180deg, rgba(60, 18, 8, 0.18), transparent 40%, rgba(50, 14, 6, 0.28));
+  }
+  .band-inner,
+  .foot-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 24px clamp(16px, 4vw, 56px) 0;
+  }
+  .hero {
+    padding: clamp(56px, 10vw, 120px) 0 clamp(36px, 5vw, 64px);
+  }
+  .page {
+    padding: clamp(40px, 6vw, 80px) clamp(16px, 4vw, 56px) clamp(64px, 8vw, 112px);
+  }
+  .foot {
+    background: var(--wall-deep);
+    color: var(--cream);
+  }
+  .foot-inner {
+    padding-top: clamp(40px, 6vw, 64px);
+    padding-bottom: 40px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 28px 24px;
+    align-items: end;
+  }
+  .foot-who a {
+    display: block;
+    font-family: var(--display);
+    font-weight: 300;
+    font-size: clamp(32px, 4vw, 44px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    font-variation-settings: 'opsz' 144;
+  }
+  .foot-who em {
+    font-style: italic;
+    font-weight: 400;
+  }
+  .foot-who span {
+    display: block;
+    margin-top: 10px;
+    opacity: 0.85;
+  }
+  .foot-cta {
+    display: inline-flex;
+    gap: 10px;
+    padding: 12px 20px;
+    border: 1px solid rgba(244, 236, 224, 0.6);
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+  .foot-cta:hover,
+  .foot-cta:focus-visible {
+    background: var(--cream);
+    color: var(--wall-deep);
+  }
+  .foot-links {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(244, 236, 224, 0.2);
+  }
+  .foot-links a {
+    text-decoration: none;
+    opacity: 0.75;
+  }
+  .foot-links a:hover {
+    opacity: 1;
+  }
+  @media (max-width: 640px) {
+    .foot-inner {
+      grid-template-columns: 1fr;
+    }
+    .foot-cta {
+      justify-self: start;
+    }
+  }
+</style>

@@ -1,0 +1,56 @@
+---
+import Blog from '../layouts/Blog.astro';
+---
+
+<Blog title="Not found · Kasper Bargsteen" description="This page does not exist." noindex>
+  <Fragment slot="hero">
+    <p class="mono code">404</p>
+    <h1 class="page-title">Wrong <em>turn</em></h1>
+    <p class="page-lede">This page isn't here. Maybe it moved, maybe it never was.</p>
+  </Fragment>
+  <div class="lost">
+    <figure>
+      <img
+        src="/img/foto/trappen-1000.jpg"
+        srcset="/img/foto/trappen-1000.jpg 1000w, /img/foto/trappen-1600.jpg 1600w"
+        sizes="(max-width: 1120px) 100vw, 880px"
+        width="1600"
+        height="1067"
+        alt="Kasper Bargsteen and Jakob Lovas sitting on a stairwell, seen from above"
+        decoding="async"
+      />
+    </figure>
+    <p class="mono ways">
+      <a href="/">Front page</a>
+      <a href="/posts/">Blog</a>
+      <a href="/about/">About</a>
+    </p>
+  </div>
+</Blog>
+
+<style>
+  .code {
+    margin-bottom: 18px;
+    opacity: 0.85;
+  }
+  .lost {
+    max-width: 880px;
+    margin: 0 auto;
+  }
+  img {
+    display: block;
+    width: 100%;
+  }
+  .ways {
+    display: flex;
+    gap: 24px;
+    margin-top: 28px;
+  }
+  .ways a {
+    color: var(--wall-deep);
+    text-decoration: none;
+  }
+  .ways a:hover {
+    text-decoration: underline;
+  }
+</style>

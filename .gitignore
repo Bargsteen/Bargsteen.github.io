@@ -1,20 +1,11 @@
-## OS Files
-# Windows
-Thumbs.db
-ehthumbs.db
-Desktop.ini
-$RECYCLE.BIN/
-
-# OSX
-.DS_Store
-
-# VS Code
-/.vscode
-
-# Eleventy
-_site/
+# Astro
+dist/
+.astro/
 node_modules/
-package-lock.json
 
-# PostCSS
-generated_css/
+# OS
+.DS_Store
+Thumbs.db
+
+/.vscode
+.omc/

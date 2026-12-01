@@ -1,0 +1,45 @@
+---
+import { SITE } from '../lib/site';
+
+interface Props {
+  class?: string;
+  /** The blog links its About page; the front page keeps its bar quiet. */
+  withAbout?: boolean;
+}
+const { class: className, withAbout = false } = Astro.props;
+---
+
+<header class:list={['topbar', 'mono', className]}>
+  <a href="/" class="home">bargsteen.com</a>
+  <nav>
+    <a href="/posts/">Blog</a>
+    {withAbout && <a href="/about/">About</a>}
+    <a href={SITE.linkedin}>LinkedIn</a>
+    <a href={SITE.github}>GitHub</a>
+  </nav>
+</header>
+
+<style>
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+  }
+  a {
+    text-decoration: none;
+    opacity: 0.78;
+    transition: opacity 0.15s;
+  }
+  a:hover,
+  a:focus-visible {
+    opacity: 1;
+  }
+  .home {
+    opacity: 0.9;
+  }
+  nav {
+    display: flex;
+    gap: clamp(14px, 2vw, 24px);
+  }
+</style>

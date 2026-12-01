@@ -1,0 +1,16 @@
+---
+import Blog from '../../layouts/Blog.astro';
+import PostList from '../../components/PostList.astro';
+import { publishedPosts, isMisadventure } from '../../lib/posts';
+
+// Unlinked on purpose: the only way in to the 2017 travelogue besides its old URLs.
+const posts = (await publishedPosts()).filter(isMisadventure).reverse();
+---
+
+<Blog title="Archive · Kasper Bargsteen" description="Misadventures: hitchhiking across Europe in 2017." noindex>
+  <Fragment slot="hero">
+    <h1 class="page-title"><em>Misadventures</em></h1>
+    <p class="page-lede">Hitchhiking across Europe, 2017. An old travelogue, kept for the memories.</p>
+  </Fragment>
+  <PostList posts={posts} />
+</Blog>

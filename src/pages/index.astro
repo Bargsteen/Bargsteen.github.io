@@ -1,0 +1,168 @@
+---
+import Base from '../layouts/Base.astro';
+import TopBar from '../components/TopBar.astro';
+import { SITE, personJsonLd } from '../lib/site';
+---
+
+<Base
+  lang="en"
+  title="Kasper Bargsteen · AI engineer and co-founder of Uerstattelig"
+  description="Kasper Bargsteen is an AI engineer and co-founder of Uerstattelig, which helps people and businesses become irreplaceable in the age of AI."
+  jsonLd={personJsonLd()}
+  bodyClass="front"
+>
+  <main class="poster">
+    <picture>
+      <source media="(max-aspect-ratio: 4/5)" srcset="/img/forside/kasper-portraet.jpg" />
+      <img
+        src="/img/forside/kasper-2400.jpg"
+        srcset="/img/forside/kasper-1400.jpg 1400w, /img/forside/kasper-2400.jpg 2400w"
+        sizes="100vw"
+        width="2400"
+        height="1600"
+        alt="Kasper Bargsteen in front of a red wall"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
+    <TopBar class="top" />
+    <div class="bottom">
+      <div>
+        <h1>Kasper<br /><em>Bargsteen</em></h1>
+        <p class="role">AI engineer and co-founder of Uerstattelig</p>
+      </div>
+      <div class="actions">
+        <a class="cta" href={SITE.uerstattelig}>Go to Uerstattelig.ai <span aria-hidden="true">→</span></a>
+        <p class="mail">or write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      </div>
+    </div>
+  </main>
+</Base>
+
+<style>
+  :global(body.front) {
+    background: var(--wall);
+  }
+  .poster {
+    --h1: clamp(56px, 11vw, 184px);
+    position: relative;
+    height: 100svh;
+    min-height: 560px;
+    overflow: hidden;
+    color: var(--cream);
+    background: var(--wall);
+  }
+  picture img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: 50% 30%;
+    transform: scale(1.04);
+    animation: zoom 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  }
+  @keyframes zoom {
+    to {
+      transform: scale(1);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    picture img {
+      animation: none;
+      transform: none;
+    }
+  }
+  .poster::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(60, 18, 8, 0.25) 0%, transparent 22%, transparent 55%, rgba(50, 14, 6, 0.72) 100%);
+    pointer-events: none;
+  }
+  .poster :global(.top),
+  .bottom {
+    position: absolute;
+    left: clamp(20px, 4vw, 56px);
+    right: clamp(20px, 4vw, 56px);
+    z-index: 2;
+  }
+  .poster :global(.top) {
+    top: 24px;
+  }
+  .bottom {
+    bottom: clamp(28px, 5vh, 56px);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 24px;
+  }
+  h1 {
+    font-family: var(--display);
+    font-weight: 300;
+    font-size: var(--h1);
+    line-height: 0.86;
+    letter-spacing: -0.035em;
+    font-variation-settings: 'opsz' 144;
+  }
+  h1 em {
+    font-style: italic;
+    font-weight: 400;
+  }
+  /* The italic g in "Bargsteen" hangs about a fifth of the type size below the baseline: clear it. */
+  .role {
+    margin-top: calc(var(--h1) * 0.22 + 10px);
+    font-size: clamp(16px, 1.5vw, 20px);
+    opacity: 0.92;
+  }
+  .cta {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    justify-self: start;
+    padding: 14px 22px;
+    border: 1px solid rgba(244, 236, 224, 0.6);
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    backdrop-filter: blur(6px);
+    background: rgba(80, 22, 10, 0.18);
+    transition:
+      background 0.2s,
+      color 0.2s;
+    white-space: nowrap;
+  }
+  .actions {
+    display: grid;
+    justify-items: start;
+    gap: 14px;
+  }
+  .mail {
+    font-size: 15px;
+    padding-left: 4px;
+    opacity: 0.85;
+  }
+  .mail a {
+    text-decoration: underline;
+    text-decoration-color: rgba(244, 236, 224, 0.4);
+    text-underline-offset: 3px;
+  }
+  .mail a:hover,
+  .mail a:focus-visible {
+    text-decoration-color: currentColor;
+  }
+  .cta:hover,
+  .cta:focus-visible {
+    background: var(--cream);
+    color: var(--wall-deep);
+  }
+  @media (max-width: 700px) {
+    .bottom {
+      grid-template-columns: 1fr;
+    }
+    picture img {
+      object-position: 50% 20%;
+    }
+  }
+</style>

@@ -1,0 +1,15 @@
+---
+import Blog from '../../layouts/Blog.astro';
+import PostList from '../../components/PostList.astro';
+import { visiblePosts } from '../../lib/posts';
+
+const posts = await visiblePosts();
+---
+
+<Blog title="Blog · Kasper Bargsteen" description="Kasper Bargsteen writes about software engineering, AI agents, F#, planning and building things.">
+  <Fragment slot="hero">
+    <h1 class="page-title">The <em>blog</em></h1>
+    <p class="page-lede">Notes on software engineering, AI agents and building things.</p>
+  </Fragment>
+  <PostList posts={posts} />
+</Blog>

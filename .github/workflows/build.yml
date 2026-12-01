@@ -1,29 +1,28 @@
-name: Build Website
+name: Build and deploy
 
 on:
   push:
     branches:
       - master
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - uses: actions/checkout@v2
-
-      - name: Setup Node
-        uses: actions/setup-node@v2
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: '18'
-
-      - name: Install dependencies & build
-        run: |
-          yarn install
-          yarn build
-
-      - name: Deploy
-        uses: peaceiris/actions-gh-pages@v3
+          node-version: lts/*
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      # Publishes dist/ to the gh-pages branch, as before; dist/ carries CNAME from public/.
+      - uses: peaceiris/actions-gh-pages@v4
         with:
-          publish_dir: ./_site
+          publish_dir: ./dist
           github_token: ${{ secrets.GITHUB_TOKEN }}

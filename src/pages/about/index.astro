@@ -1,0 +1,191 @@
+---
+import Blog from '../../layouts/Blog.astro';
+import { SITE, personJsonLd, absolute } from '../../lib/site';
+
+// The copy lives here and in the two body fragments below, so it can be swapped without touching the layout.
+const copy = {
+  description:
+    'AI engineer and co-founder of Uerstattelig.ai. I help people and companies thrive in the age of AI, without losing themselves in the process.',
+  title: { plain: 'About', accent: 'Kasper' },
+  lede: 'AI engineer. I help people and companies become irreplaceable in the age of AI.',
+  /** Sits between the body's opening (before) and the rest (after). Set to null to drop it. */
+  pullQuote:
+    'The biggest risk in the age of AI is not that AI replaces us. It is that we let AI replace the effort that makes us irreplaceable as humans.' as
+      | string
+      | null,
+};
+
+const profile = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: absolute('/about/'),
+  inLanguage: 'en',
+  mainEntity: personJsonLd(),
+};
+---
+
+<Blog title="About · Kasper Bargsteen" description={copy.description} jsonLd={profile}>
+  <Fragment slot="hero">
+    <h1 class="page-title">{copy.title.plain} <em>{copy.title.accent}</em></h1>
+    <p class="page-lede">{copy.lede}</p>
+  </Fragment>
+
+  <div class="about">
+    <figure class="portrait">
+      <img
+        src="/img/foto/kasper-smil-800.jpg"
+        srcset="/img/foto/kasper-smil-800.jpg 800w, /img/foto/kasper-smil-1200.jpg 1200w"
+        sizes="(max-width: 760px) 100vw, 360px"
+        width="800"
+        height="1000"
+        alt="Kasper Bargsteen smiling, leaning against a red wall"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </figure>
+
+    <div class="text">
+      <div class="prose">
+        {/* Body, before the pull-quote */}
+        <p>
+          I have built software and led teams at leading Danish companies. Most recently I was at a finance company, where
+          my team went through the business and automated every manual process we could find. Including our own craft.
+        </p>
+        <p>
+          It turned out I was extremely good at automating. So good that my boss eventually came in and thanked me for my
+          service. They could take it from here. My team and I lost our jobs.
+        </p>
+        <p>
+          What can we learn from that? Thriving with AI does not mean just automating everything away. If we do that, we go
+          too.
+        </p>
+      </div>
+
+      {copy.pullQuote && <blockquote class="pull"><p>{copy.pullQuote}</p></blockquote>}
+
+      <div class="prose">
+        {/* Body, after the pull-quote */}
+        <p>
+          Losing my job was a defeat, and it raised big questions. What can AI replace, and what can't it? Those are
+          philosophical questions, and luckily I knew a philosopher: Jakob Lovas. Together we started <a
+            href={SITE.uerstattelig}>Uerstattelig.ai</a
+          > (Danish for "irreplaceable"). We give talks, run workshops and work with companies on using AI for what it is good
+          at and cultivating what makes people irreplaceable.
+        </p>
+        <p>
+          If you are turning over the same questions, write to me at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Or
+          try the diagnostic Jakob and I wish we'd had before AI took our jobs, at <a
+            href="https://uerstattelig.ai/test">uerstattelig.ai/test</a
+          > (in Danish).
+        </p>
+      </div>
+
+      <p class="about-links">
+        <a class="primary" href={SITE.uerstattelig}>Go to Uerstattelig.ai <span aria-hidden="true">→</span></a>
+        <a href={SITE.linkedin}>LinkedIn</a>
+        <a href={SITE.github}>GitHub</a>
+      </p>
+    </div>
+  </div>
+
+  <figure class="duo">
+    <img
+      src="/img/foto/kasper-jakob-1000.jpg"
+      srcset="/img/foto/kasper-jakob-1000.jpg 1000w, /img/foto/kasper-jakob-1600.jpg 1600w"
+      sizes="(max-width: 1120px) 100vw, 1008px"
+      width="1600"
+      height="1067"
+      alt="Jakob Lovas and Kasper Bargsteen in front of a red wall"
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption class="mono">Jakob Lovas and Kasper Bargsteen, founders of Uerstattelig.ai</figcaption>
+  </figure>
+</Blog>
+
+<style>
+  .about {
+    max-width: 1008px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: clamp(32px, 5vw, 64px);
+    align-items: start;
+  }
+  .portrait {
+    position: sticky;
+    top: 32px;
+  }
+  .portrait img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+  .text .prose {
+    margin: 0;
+  }
+  .pull {
+    margin: 1.6em 0;
+    padding: 0.2em 0 0.2em 24px;
+    border-left: 2px solid var(--wall);
+  }
+  .pull p {
+    font-family: var(--display);
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(26px, 2.7vw, 34px);
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+    color: var(--wall-deep);
+    font-variation-settings: 'opsz' 144;
+    text-wrap: pretty;
+  }
+  .about-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+    margin-top: 2em;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+  .about-links .primary {
+    font-family: var(--body);
+    font-size: 16px;
+    letter-spacing: 0;
+    text-transform: none;
+    font-weight: 600;
+    color: var(--cream);
+    background: var(--wall-deep);
+    padding: 12px 20px;
+    border-radius: 999px;
+    text-decoration: none;
+  }
+  .about-links .primary:hover {
+    background: var(--wall);
+  }
+  .duo {
+    max-width: 1008px;
+    margin: clamp(64px, 8vw, 112px) auto 0;
+  }
+  .duo img {
+    display: block;
+    width: 100%;
+  }
+  .duo figcaption {
+    margin-top: 12px;
+    color: var(--ink-faint);
+  }
+  @media (max-width: 760px) {
+    .about {
+      grid-template-columns: 1fr;
+    }
+    .portrait {
+      position: static;
+      max-width: 420px;
+    }
+  }
+</style>

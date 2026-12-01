@@ -1,37 +1,23 @@
 {
   "name": "bargsteen.com",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "start": "eleventy --serve & postcss pcss/tailwind.pcss --o generated_css/style.css --watch --verbose",
-    "build": "rm -rf _site && ELEVENTY_PRODUCTION=true eleventy && NODE_ENV=production postcss pcss/tailwind.pcss --o _site/css/style.css"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Bargsteen/Bargsteen.github.io.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/Bargsteen/Bargsteen.github.io/issues"
-  },
-  "homepage": "https://github.com/Bargsteen/Bargsteen.github.io#readme",
-  "devDependencies": {
-    "@11ty/eleventy": "^0.11.1",
-    "@11ty/eleventy-plugin-syntaxhighlight": "^3.1.0",
-    "@rvxlab/tailwind-plugin-ios-full-height": "^1.0.0",
-    "@tailwindcss/aspect-ratio": "^0.4.2",
-    "autoprefixer": "^10.2.6",
-    "cssnano": "^5.0.5",
-    "daisyui": "^4.12.24",
-    "nunjucks": "^3.2.2",
-    "postcss": "^8.2.4",
-    "tailwindcss": "^3.4.19"
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview"
   },
   "dependencies": {
-    "postcss-cli": "^8.3.1",
-    "postcss-nesting": "^7.0.1"
+    "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.6",
+    "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  },
+  "packageManager": "pnpm@12.3.4",
+  "engines": {
+    "node": ">=22.23.4"
   }
 }

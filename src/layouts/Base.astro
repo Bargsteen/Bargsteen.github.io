@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+import { SITE, absolute } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  lang: 'da' | 'en';
+  ogType?: 'website' | 'article';
+  image?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
+  bodyClass?: string;
+  publishedTime?: Date;
+}
+
+const { title, description, lang, ogType = 'website', image = SITE.ogImage, noindex = false, jsonLd, bodyClass, publishedTime } =
+  Astro.props;
+const canonical = absolute(Astro.url.pathname);
+const imageUrl = absolute(image);
+const locale = lang === 'da' ? 'da_DK' : 'en_GB';
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="author" content={SITE.name} />
+    <meta name="theme-color" content="#B45635" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content={locale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Kasper Bargsteen in front of a red wall" />
+    {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+
+    <link rel="alternate" type="application/rss+xml" title="Kasper Bargsteen · Blog" href="/feed/feed.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..700;1,400..700&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <script is:inline defer src="https://analytics.bargsteen.com/script.js" data-website-id="440b200d-e117-434a-9f12-36bd74574a3d"></script>
+  </head>
+  <body class={bodyClass}>
+    <slot />
+  </body>
+</html>

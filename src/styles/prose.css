@@ -1,0 +1,197 @@
+/* Long-form reading on paper. Measure ~68ch; figures and code may run a little wider. */
+.prose {
+  --measure: 68ch;
+  max-width: var(--measure);
+  margin: 0 auto;
+  font-size: 18.5px;
+  line-height: 1.68;
+  color: var(--ink);
+  font-feature-settings: 'kern', 'liga';
+  overflow-wrap: break-word;
+}
+@media (max-width: 640px) {
+  .prose {
+    font-size: 17px;
+    line-height: 1.62;
+  }
+}
+.prose > * + * {
+  margin-top: 1.15em;
+}
+.prose h2,
+.prose h3,
+.prose h4 {
+  font-family: var(--display);
+  font-variation-settings: 'opsz' 72;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.prose h2 {
+  font-weight: 400;
+  font-size: 1.75em;
+  margin-top: 2em;
+}
+.prose h3 {
+  font-weight: 500;
+  font-size: 1.32em;
+  margin-top: 1.7em;
+}
+.prose h4 {
+  font-weight: 600;
+  font-size: 1.08em;
+  margin-top: 1.5em;
+}
+.prose h2 + *,
+.prose h3 + *,
+.prose h4 + * {
+  margin-top: 0.6em;
+}
+.prose a {
+  color: var(--wall-deep);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(143, 59, 36, 0.45);
+}
+.prose a:hover {
+  text-decoration-color: currentColor;
+}
+.prose strong {
+  font-weight: 650;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.4em;
+}
+.prose li + li {
+  margin-top: 0.35em;
+}
+.prose li::marker {
+  color: var(--wall);
+}
+.prose blockquote {
+  padding-left: 1.1em;
+  border-left: 3px solid var(--wall);
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.1em;
+  color: var(--ink-soft);
+}
+.prose hr {
+  border: 0;
+  height: 1px;
+  background: var(--paper-edge);
+  margin: 2.5em auto;
+  width: 40%;
+}
+.prose :not(pre) > code {
+  font-family: var(--mono);
+  font-size: 0.86em;
+  background: rgba(180, 86, 53, 0.09);
+  color: var(--wall-dark);
+  padding: 0.12em 0.36em;
+  border-radius: 4px;
+}
+.prose pre {
+  font-family: var(--mono);
+  font-size: 14.5px;
+  line-height: 1.6;
+  padding: 18px 22px;
+  border-radius: 8px;
+  border: 1px solid var(--paper-edge);
+  overflow-x: auto;
+  margin-top: 1.5em;
+  margin-bottom: 0.3em;
+}
+.prose pre code {
+  font-family: inherit;
+}
+.prose table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.92em;
+  display: block;
+  overflow-x: auto;
+}
+.prose th,
+.prose td {
+  text-align: left;
+  padding: 0.5em 0.8em;
+  border-bottom: 1px solid var(--paper-edge);
+}
+.prose th {
+  font-family: var(--mono);
+  font-size: 0.75em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.prose img {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 4px;
+}
+.prose iframe {
+  max-width: 100%;
+}
+
+/* Figures (converted from the old Eleventy shortcodes) */
+.prose figure {
+  margin: 2.2em auto;
+}
+.prose figure img {
+  max-height: 80vh;
+  width: auto;
+}
+.prose figcaption {
+  margin-top: 0.8em;
+  text-align: center;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 0.9em;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.prose .fig-row-imgs {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  align-items: flex-start;
+}
+.prose .fig-row-imgs img {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 50%;
+}
+.prose .video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--ink);
+}
+.prose .video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Code and image rows get a little more room than the text column on wide screens. */
+@media (min-width: 1000px) {
+  .prose pre,
+  .prose .fig-row {
+    margin-left: -72px;
+    margin-right: -72px;
+  }
+}
+@media (max-width: 640px) {
+  .prose pre {
+    font-size: 13px;
+    padding: 14px 16px;
+  }
+}

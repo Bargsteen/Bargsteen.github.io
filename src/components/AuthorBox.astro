@@ -1,0 +1,102 @@
+---
+import { SITE } from '../lib/site';
+---
+
+<aside class="author" aria-label="About the author">
+  <img
+    src="/img/foto/kasper-avatar-160.jpg"
+    srcset="/img/foto/kasper-avatar-160.jpg 1x, /img/foto/kasper-avatar-320.jpg 2x"
+    width="80"
+    height="80"
+    alt="Kasper Bargsteen"
+    loading="lazy"
+    decoding="async"
+  />
+  <div>
+    <p class="who">
+      <a href="/about/">Kasper <em>Bargsteen</em></a>
+    </p>
+    <p class="role">AI engineer and co-founder of <a href={SITE.uerstattelig}>Uerstattelig.ai</a></p>
+    <p class="mono links">
+      <a href="/about/">About</a>
+      <a href={`mailto:${SITE.email}`} title={SITE.email}>Email</a>
+      <a href={SITE.linkedin}>LinkedIn</a>
+    </p>
+  </div>
+</aside>
+
+<style>
+  .author {
+    /* Same measure as .prose, so the box lines up with the text above it. */
+    font-size: 18.5px;
+    width: 100%;
+    max-width: 68ch;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 20px;
+    align-items: center;
+    padding: 24px 0;
+    border-top: 1px solid var(--paper-edge);
+    border-bottom: 1px solid var(--paper-edge);
+  }
+  img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .who a {
+    font-family: var(--display);
+    font-weight: 300;
+    font-size: 26px;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    text-decoration: none;
+    font-variation-settings: 'opsz' 96;
+  }
+  .who em {
+    font-style: italic;
+    font-weight: 400;
+  }
+  .who a:hover {
+    color: var(--wall-deep);
+  }
+  .role {
+    font-size: 16px;
+    margin-top: 4px;
+    color: var(--ink-soft);
+  }
+  .role a {
+    color: var(--wall-deep);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin-top: 10px;
+  }
+  .links a {
+    color: var(--wall-deep);
+    text-decoration: none;
+  }
+  .links a:hover {
+    text-decoration: underline;
+  }
+  @media (max-width: 640px) {
+    .author {
+      font-size: 17px;
+    }
+  }
+  @media (max-width: 480px) {
+    .author {
+      grid-template-columns: 64px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    img {
+      width: 64px;
+      height: 64px;
+    }
+  }
+</style>

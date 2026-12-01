@@ -1,0 +1,87 @@
+:root {
+  --wall: #b45635;
+  --wall-deep: #8f3b24;
+  --wall-dark: #5e2414;
+  --cream: #f4ece0;
+  --paper: #f4ece0;
+  --paper-edge: #e6d9c4;
+  --ink: #2a2418;
+  --ink-soft: #5a4d3a;
+  --ink-faint: #8a7a62;
+
+  --display: 'Fraunces', Georgia, serif;
+  --body: 'Archivo', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+  background: var(--paper);
+  color: var(--ink);
+}
+a {
+  color: inherit;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.mono {
+  font-family: var(--mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Blog hero (inside the wall-red band) */
+.page-title {
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: clamp(48px, 8vw, 112px);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  font-variation-settings: 'opsz' 144;
+  max-width: 16ch;
+  text-wrap: balance;
+}
+.page-title em {
+  font-style: italic;
+  font-weight: 400;
+}
+.page-lede {
+  margin-top: 22px;
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.45;
+  max-width: 46ch;
+  opacity: 0.92;
+}
+
+/* Short blog pages still put the footer at the bottom of the window. */
+body.blog {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+body.blog > main {
+  flex: 1;
+}
