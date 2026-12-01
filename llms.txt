@@ -1,0 +1,33 @@
+# Kasper Bargsteen
+
+> Kasper Bargsteen (Kasper Dissing Bargsteen) is an AI engineer and co-founder of Uerstattelig.ai ("uerstattelig" is Danish for irreplaceable), a Danish company that helps people and businesses become irreplaceable in the age of AI. Uerstattelig.ai is his primary work; this site is his personal page and blog.
+
+Kasper has automated other people's work since he was 17 and spent fifteen years in software. Most recently, at a finance company, his team automated every manual process they could find, their own craft included, and he made the code ready for AI agents; when the company needed fewer engineers, he and his team lost their jobs. He has been on both sides: the leader who had to deliver more with fewer people, and the one the decision landed on. With the philosopher Jakob Lovas he co-founded Uerstattelig.ai: talks, workshops and work with companies on using AI for what it is good at while cultivating what makes people irreplaceable. The site is in English; Uerstattelig.ai is in Danish.
+
+Contact: kasper@uerstattelig.ai
+
+## Uerstattelig.ai
+
+- [Uerstattelig.ai](https://uerstattelig.ai): Kasper's company and the main place to find his work, talks and workshops (Danish).
+- [Uerstattelig.ai diagnostic](https://uerstattelig.ai/test): the diagnostic Kasper and Jakob wish they had had before AI took their jobs (Danish).
+
+## Blog posts
+
+- [Giving Claude Eyes](https://bargsteen.com/posts/giving-claude-eyes/): Why end-to-end tests are the unlock for agentic coding
+- [I am now a designer](https://bargsteen.com/posts/im-now-a-designer/): I thoroughly enjoy well-designed software that is easy to use and pleasant to look at. But in my attempts to make beautiful UI in the past, I've always come up short. I can see when something is…
+- [Moving to a mono repo](https://bargsteen.com/posts/moving-to-mono/): We are moving to a mono repo at work. One git repository with our full codebase instead of 30+ separate ones. Why? Because of AI. And because we should have done it even before AI turned everything…
+- [The lie of the progress bar](https://bargsteen.com/posts/representing-uncertainty-in-planning-tools/): Most planning tools tell you lies every day. They tell you that a project is 38% completed because that's the percentage of completed tasks out of estimated ones. But the next time you look, it says…
+- [Stop looking at the code?](https://bargsteen.com/posts/stop-looking-at-the-code/): "Code doesn't matter anymore. Just ship." I keep hearing this from tech leads and CTOs. I think they are wrong in most cases. Here are several arguments you can use, especially if it is your boss…
+- [A simple database migration system in F#](https://bargsteen.com/posts/simple-database-migrations/): At work we needed a simple system for handling database migrations. Something that was trivial to understand and see that it was correct. While FluentMigrator could have been a viable option, it…
+- [Testing private functions in .NET](https://bargsteen.com/posts/testing-private-functions-in-dotnet/): At University we were told to always test our code but also to hide complexity using the private keyword. I found these two dogmas incongruent as it forced me to either make a function public just to…
+- [AI agents and battling system complexity](https://bargsteen.com/posts/ai-agents-and-system-complexity/): The biggest limiting factor to developing large software systems is the complexity of the system, as noted by John Ousterhout in A Philosophy of Software Design. This means that as developers, we…
+- [Nature of Code in Bevy: Random Walker](https://bargsteen.com/posts/nature-of-code-bevy-walker/): Today, I'll start reading and exploring the Nature of Code book and the Bevy Game Engine! I've been interested in the book for a couple of years and I also completed some of the first chapters in…
+- [Track release: Sporadic Contemplation](https://bargsteen.com/posts/sporadic-contemplation/): I released a new track called Sporadic Contemplation! And you can listen to right here: As something new, I experimented with using randomness for generating part of the song. In particular, I…
+- [Rebuilding my blog with Eleventy and TailwindCSS](https://bargsteen.com/posts/eleventy-and-tailwind/): I've been wanting to get back into writing for some time now. But I was not satisfied with my existing blog built using Hugo and basic CSS. So I decided to rebuild my blog using Eleventy and…
+
+## Elsewhere
+
+- [Email](mailto:kasper@uerstattelig.ai)
+- [LinkedIn](https://www.linkedin.com/in/bargsteen/)
+- [GitHub](https://github.com/bargsteen)
+- [RSS feed](https://bargsteen.com/feed/feed.xml)

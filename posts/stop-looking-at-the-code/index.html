@@ -1,131 +1,53 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stop looking at the code? | Bargsteen</title>
-    <meta name="description" content="I write about stuff.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link href="/css/style.css" rel="stylesheet">
-    <link href="/css/prism-nord.css" rel="stylesheet">
-    <link rel="alternate" href="/feed/feed.xml" type="application/atom+xml" title="Bargsteen">
-    <link rel="alternate" href="/feed/feed.json" type="application/json" title="Bargsteen">
-    <script>
-      (function() {
-        var isDark = localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
-        if (isDark) {
-          document.documentElement.classList.add('dark');
-          document.documentElement.setAttribute('data-theme', 'dark');
-        } else {
-          document.documentElement.setAttribute('data-theme', 'light');
-        }
-      })();
-    </script>
-  </head>
-  <body>
-
-    <script defer src="https://analytics.bargsteen.com/script.js" data-website-id="440b200d-e117-434a-9f12-36bd74574a3d"></script>
-
-    <div class="flex flex-col min-h-screen min-h-screen-ios bg-base-100 text-base-content">
-
-      <div class="h-1 bg-gradient-to-r from-primary via-accent to-secondary"></div>
-
-      <header class="border-b border-base-300">
-        <div class="max-w-3xl mx-auto px-4 py-4 flex items-center justify-between">
-          <a href="/" class="group font-display text-2xl font-bold tracking-tight hover:text-primary transition-colors duration-200">
-            <span class="inline-block group-hover:-rotate-1 transition-transform duration-200">Bargsteen</span>
-          </a>
-          <nav class="flex items-center gap-1">
-            <a href="/" class="nav-link text-base font-medium px-3 py-1.5 rounded-md transition-colors duration-150">Home</a>
-            <a href="/posts" class="nav-link text-base font-medium px-3 py-1.5 rounded-md transition-colors duration-150">Archive</a>
-            <a href="/about" class="nav-link text-base font-medium px-3 py-1.5 rounded-md transition-colors duration-150">About</a>
-            <button onclick="toggleDarkMode()" aria-label="Toggle dark mode" class="ml-1 p-2 rounded-md hover:bg-base-200 transition-colors duration-150">
-              <span class="dark:hidden">
-                <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
-                  <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
-                </svg>
-              </span>
-              <span class="hidden dark:inline">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
-                  <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd" />
-                </svg>
-              </span>
-            </button>
-          </nav>
-        </div>
-      </header>
-
-      <main class="flex-grow">
-        <article class="max-w-3xl mx-auto px-4 pt-12 pb-12">
-  <header class="mb-8">
-    
-    <time class="text-xs font-mono tracking-wide-plus uppercase text-base-content/40" datetime="Fri Mar 13 2026 00:00:00 GMT+0000 (Coordinated Universal Time)">
-      2026, Mar 13
-    </time>
-    
-    <h1 class="text-3xl sm:text-4xl font-display font-bold leading-tight mt-2 mb-4">Stop looking at the code?</h1>
-    
-    
-    <div class="flex flex-wrap gap-2">
-      
-      <a href="/posts/?tag=ai" class="tag-pill">AI</a>
-      
-      <a href="/posts/?tag=software-engineering" class="tag-pill">Software Engineering</a>
-      
-    </div>
-    
-  </header>
-  <div class="markdown">
-    <p>&quot;Code doesn't matter anymore. Just ship.&quot;
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Stop looking at the code? · Kasper Bargsteen</title><meta name="description" content="&quot;Code doesn't matter anymore. Just ship.&quot; I keep hearing this from tech leads and CTOs. I think they are wrong in most cases. Here are several arguments you…"><link rel="canonical" href="https://bargsteen.com/posts/stop-looking-at-the-code/"><meta name="author" content="Kasper Bargsteen"><meta name="theme-color" content="#B45635"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta property="og:type" content="article"><meta property="og:site_name" content="Kasper Bargsteen"><meta property="og:locale" content="en_GB"><meta property="og:title" content="Stop looking at the code? · Kasper Bargsteen"><meta property="og:description" content="&quot;Code doesn't matter anymore. Just ship.&quot; I keep hearing this from tech leads and CTOs. I think they are wrong in most cases. Here are several arguments you…"><meta property="og:url" content="https://bargsteen.com/posts/stop-looking-at-the-code/"><meta property="og:image" content="https://bargsteen.com/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Kasper Bargsteen in front of a red wall"><meta property="article:published_time" content="2026-03-13T00:00:00.000Z"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Stop looking at the code? · Kasper Bargsteen"><meta name="twitter:description" content="&quot;Code doesn't matter anymore. Just ship.&quot; I keep hearing this from tech leads and CTOs. I think they are wrong in most cases. Here are several arguments you…"><meta name="twitter:image" content="https://bargsteen.com/og.jpg"><link rel="alternate" type="application/rss+xml" title="Kasper Bargsteen · Blog" href="/feed/feed.xml"><link rel="sitemap" href="/sitemap-index.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..700;1,400..700&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Stop looking at the code?","description":"\"Code doesn't matter anymore. Just ship.\" I keep hearing this from tech leads and CTOs. I think they are wrong in most cases. Here are several arguments you…","datePublished":"2026-03-13T00:00:00.000Z","inLanguage":"en","url":"https://bargsteen.com/posts/stop-looking-at-the-code/","mainEntityOfPage":"https://bargsteen.com/posts/stop-looking-at-the-code/","image":"https://bargsteen.com/og.jpg","keywords":["AI","Software engineering"],"author":{"@type":"Person","@id":"https://bargsteen.com/#person","name":"Kasper Bargsteen","url":"https://bargsteen.com/"}}</script><script defer src="https://analytics.bargsteen.com/script.js" data-website-id="440b200d-e117-434a-9f12-36bd74574a3d"></script><link rel="stylesheet" href="/_astro/Blog.BXBPKdMv.css"><style>:root{--wall:#b45635;--wall-deep:#8f3b24;--wall-dark:#5e2414;--cream:#f4ece0;--paper:#f4ece0;--paper-edge:#e6d9c4;--ink:#2a2418;--ink-soft:#5a4d3a;--ink-faint:#8a7a62;--display:"Fraunces", Georgia, serif;--body:"Archivo", system-ui, sans-serif;--mono:"IBM Plex Mono", ui-monospace, monospace}*,:before,:after{box-sizing:border-box}*{margin:0;padding:0}html{-webkit-text-size-adjust:100%}body{font-family:var(--body);-webkit-font-smoothing:antialiased;background:var(--paper);color:var(--ink)}a{color:inherit}img{max-width:100%;height:auto}.mono{font-family:var(--mono);letter-spacing:.09em;text-transform:uppercase;font-size:11px}:focus-visible{outline-offset:3px;outline:2px solid}.page-title{font-family:var(--display);letter-spacing:-.035em;font-variation-settings:"opsz" 144;text-wrap:balance;max-width:16ch;font-size:clamp(48px,8vw,112px);font-weight:300;line-height:.95}.page-title em{font-style:italic;font-weight:400}.page-lede{opacity:.92;max-width:46ch;margin-top:22px;font-size:clamp(17px,1.5vw,20px);line-height:1.45}body.blog{flex-direction:column;min-height:100svh;display:flex}body.blog>main{flex:1}.topbar[data-astro-cid-nazmfhjt]{justify-content:space-between;align-items:baseline;gap:16px;display:flex}a[data-astro-cid-nazmfhjt]{opacity:.78;text-decoration:none;transition:opacity .15s}a[data-astro-cid-nazmfhjt]:hover,a[data-astro-cid-nazmfhjt]:focus-visible{opacity:1}.home[data-astro-cid-nazmfhjt]{opacity:.9}nav[data-astro-cid-nazmfhjt]{gap:clamp(14px,2vw,24px);display:flex}
+.related[data-astro-cid-vrecybdq]{width:100%;max-width:1008px;margin:0 auto}h2[data-astro-cid-vrecybdq]{color:var(--ink-faint);margin-bottom:20px}ol[data-astro-cid-vrecybdq]{border-top:1px solid var(--paper-edge);grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;list-style:none;display:grid}li[data-astro-cid-vrecybdq]+li[data-astro-cid-vrecybdq]{border-left:1px solid var(--paper-edge)}a[data-astro-cid-vrecybdq]{flex-direction:column;gap:10px;height:100%;padding:22px 24px 26px;text-decoration:none;transition:background .2s;display:flex}li[data-astro-cid-vrecybdq]:first-child a[data-astro-cid-vrecybdq]{padding-left:0}a[data-astro-cid-vrecybdq]:hover,a[data-astro-cid-vrecybdq]:focus-visible{background:#b456350f}a[data-astro-cid-vrecybdq]:hover .title[data-astro-cid-vrecybdq],a[data-astro-cid-vrecybdq]:focus-visible .title[data-astro-cid-vrecybdq]{color:var(--wall-deep);text-underline-offset:4px;text-decoration:underline 1px}time[data-astro-cid-vrecybdq]{color:var(--ink-faint)}.title[data-astro-cid-vrecybdq]{font-family:var(--display);letter-spacing:-.01em;font-variation-settings:"opsz" 48;text-wrap:balance;font-size:22px;line-height:1.2}.tags[data-astro-cid-vrecybdq]{color:var(--wall-deep);margin-top:auto;font-size:10.5px}@media (width<=760px){li[data-astro-cid-vrecybdq]+li[data-astro-cid-vrecybdq]{border-left:0;border-top:1px solid var(--paper-edge)}a[data-astro-cid-vrecybdq],li[data-astro-cid-vrecybdq]:first-child a[data-astro-cid-vrecybdq]{padding:18px 0 20px}}.author[data-astro-cid-hbs4ykhd]{border-top:1px solid var(--paper-edge);border-bottom:1px solid var(--paper-edge);grid-template-columns:80px 1fr;align-items:center;gap:20px;width:100%;max-width:68ch;margin:0 auto;padding:24px 0;font-size:18.5px;display:grid}img[data-astro-cid-hbs4ykhd]{object-fit:cover;border-radius:50%;width:80px;height:80px}.who[data-astro-cid-hbs4ykhd] a[data-astro-cid-hbs4ykhd]{font-family:var(--display);letter-spacing:-.015em;font-variation-settings:"opsz" 96;font-size:26px;font-weight:300;line-height:1.1;text-decoration:none}.who[data-astro-cid-hbs4ykhd] em[data-astro-cid-hbs4ykhd]{font-style:italic;font-weight:400}.who[data-astro-cid-hbs4ykhd] a[data-astro-cid-hbs4ykhd]:hover{color:var(--wall-deep)}.role[data-astro-cid-hbs4ykhd]{color:var(--ink-soft);margin-top:4px;font-size:16px}.role[data-astro-cid-hbs4ykhd] a[data-astro-cid-hbs4ykhd]{color:var(--wall-deep)}.links[data-astro-cid-hbs4ykhd]{flex-wrap:wrap;gap:6px 18px;margin-top:10px;display:flex}.links[data-astro-cid-hbs4ykhd] a[data-astro-cid-hbs4ykhd]{color:var(--wall-deep);text-decoration:none}.links[data-astro-cid-hbs4ykhd] a[data-astro-cid-hbs4ykhd]:hover{text-decoration:underline}@media (width<=640px){.author[data-astro-cid-hbs4ykhd]{font-size:17px}}@media (width<=480px){.author[data-astro-cid-hbs4ykhd]{grid-template-columns:64px 1fr;align-items:start;gap:16px}img[data-astro-cid-hbs4ykhd]{width:64px;height:64px}}.meta[data-astro-cid-ruv7hgo6]{opacity:.85;flex-wrap:wrap;gap:8px 20px;margin-bottom:22px;display:flex}.post-title[data-astro-cid-ruv7hgo6]{max-width:20ch;font-size:clamp(40px,6.4vw,88px)}.after[data-astro-cid-ruv7hgo6]{gap:clamp(48px,6vw,72px);margin-top:clamp(56px,7vw,88px);display:grid}.back[data-astro-cid-ruv7hgo6]{width:100%;max-width:1008px;margin:0 auto}.back[data-astro-cid-ruv7hgo6] a[data-astro-cid-ruv7hgo6]{color:var(--wall-deep);text-decoration:none}.back[data-astro-cid-ruv7hgo6] a[data-astro-cid-ruv7hgo6]:hover{text-decoration:underline}
+</style></head><body class="blog"><div class="band" data-astro-cid-z73i2dm2><div class="band-inner" data-astro-cid-z73i2dm2><header class="topbar mono" data-astro-cid-nazmfhjt><a href="/" class="home" data-astro-cid-nazmfhjt>bargsteen.com</a><nav data-astro-cid-nazmfhjt><a href="/posts/" data-astro-cid-nazmfhjt>Blog</a><a href="/about/" data-astro-cid-nazmfhjt>About</a><a href="https://www.linkedin.com/in/bargsteen/" data-astro-cid-nazmfhjt>LinkedIn</a><a href="https://github.com/bargsteen" data-astro-cid-nazmfhjt>GitHub</a></nav></header><div class="hero" data-astro-cid-z73i2dm2><p class="mono meta" data-astro-cid-ruv7hgo6><time datetime="2026-03-13" data-astro-cid-ruv7hgo6>13 Mar 2026</time><span class="tags" data-astro-cid-ruv7hgo6>AI · Software engineering</span></p><h1 class="page-title post-title" data-astro-cid-ruv7hgo6>Stop looking at the code?</h1></div></div></div><main class="page" data-astro-cid-z73i2dm2><article class="prose" data-astro-cid-ruv7hgo6><p>“Code doesn’t matter anymore. Just ship.”
 I keep hearing this from tech leads and CTOs.
 I think they are wrong in most cases. Here are several arguments you can use, especially if it is your boss telling you to look away!</p>
 <p><strong>High quality code is cheaper than ever!</strong></p>
 <p>Code that works is ideal context for an agent to come up with a better and cleaner design.
 Why is your production code not as elegant and clean as you would like?
-My guess is that you didn't have the time to refactor it once it worked.
+My guess is that you didn’t have the time to refactor it once it worked.
 But now you do!
 If you know what high quality code looks like, or can ask your agent about it, you can get the agent to refactor it.
 So spend the extra couple of dollars on tokens and get the code of your dreams!</p>
 <p><strong>High code quality means testability</strong></p>
-<p>And that clean code pays for itself. High quality code isn't just about style.
-It's very much about structure.
+<p>And that clean code pays for itself. High quality code isn’t just about style.
+It’s very much about structure.
 If the structure is good, you can easily test your code.
-With more and better tests you go faster as a company because things don't break under your feet.
+With more and better tests you go faster as a company because things don’t break under your feet.
 For example, put your own interfaces in front of external dependencies.
 That gives you full control and lets you mock them.
 You can then turn most of your slow integration tests into fast unit tests, at least for your business code.</p>
 <p><strong>Good code is easy to understand and change</strong></p>
 <p>Testability is just the start. Sloppy code is hard to understand and change.
 For both agents and humans.
-Imagine this: it's 3 AM, your phone buzzes, and a critical system is down.
+Imagine this: it’s 3 AM, your phone buzzes, and a critical system is down.
 You open your laptop, fire up your agent, and start digging through the code.
 But nothing makes sense. Functions do five things at once. Names are meaningless. There are no tests to guide you.
 Your agent hallucinates a fix that makes it worse.
-You don't want to be in that situation.</p>
+You don’t want to be in that situation.</p>
 <p><strong>Agents follow established patterns in the codebase</strong></p>
-<p>Here's what makes this even more important in the age of AI. Unless you are very explicit about it, agents will often try to follow the structural patterns already established in the codebase.
+<p>Here’s what makes this even more important in the age of AI. Unless you are very explicit about it, agents will often try to follow the structural patterns already established in the codebase.
 They will do that much faster than your human interns or junior engineers could in the past.
 It is therefore crucial that you establish good patterns from the start.
 Then you can really fly fast with agents.</p>
 <p><strong>Business requirements should live in code</strong></p>
-<p>Beyond structure, there's another reason to care about code. Business requirements can be complex and they have to be precise.
+<p>Beyond structure, there’s another reason to care about code. Business requirements can be complex and they have to be precise.
 English is rarely precise enough.
 It has built-in ambiguity.
 Code on the other hand, is designed to represent even the most complex domains.
 If you use languages with a low degree of syntactical noise, such as F#, your domain experts can even read the code.
-At Aleta, we were building a benchmark system for our clients' assets.
+At Aleta, we were building a benchmark system for our clients’ assets.
 We defined records, discriminated unions, and function signatures for all the core business logic.
 Then we had our colleague with a finance background review and correct it directly in the code.
 That would not have been possible if we had stopped caring about code quality.</p>
 <p><strong>Code is sometimes the only way to verify correctness</strong></p>
 <p>If you vibe-code an app with a GUI it is often quite easy to verify that clicking the button does what you expect.
-But how does a change to the core business logic affect your financial software system with 50+ microservices that unfortunately aren't cleanly separated and all communicate with a mix of HTTP and message queues?
+But how does a change to the core business logic affect your financial software system with 50+ microservices that unfortunately aren’t cleanly separated and all communicate with a mix of HTTP and message queues?
 In those situations, the code is often the best place to look when verifying the correctness.
 Of course you can try to add more integration tests or add more interfaces to improve testability, but even so, you will likely want to look at the code.</p>
 <p><strong>But not all code is equal</strong></p>
-<p>Now, to be fair. Notice the &quot;sometimes&quot; in the reason above.
+<p>Now, to be fair. Notice the “sometimes” in the reason above.
 It indicates that <em>sometimes</em> there <em>are</em> other ways to verify the correctness.
 Most companies have a mixture of domain-heavy services but also lighter frontends that use these services.
 They also have boilerplate code dealing with database queries, HTTP calls etc.
@@ -135,125 +57,9 @@ But establishing good patterns in those areas still pays off, I believe.
 Once the patterns are in place, though, perhaps it is sufficient to have other agents review it.</p>
 <p><strong>Not all pull requests are equal</strong></p>
 <p>A direct consequence of the above is that not all PRs are equal.
-If you make changes to code that is not at the core of your business and you have a good structure, tests, and observability in place, then perhaps you don't need another person to review it.
+If you make changes to code that is not at the core of your business and you have a good structure, tests, and observability in place, then perhaps you don’t need another person to review it.
 Just get it into production and verify it yourself.
 Can you set up specific rules about what code needs human eyes and how thorough a review it must be?</p>
 <p>Do you agree or disagree?
 Next time someone tells you to stop reading the code, send them this post.</p>
-
-  </div>
-</article>
-
-
-
-<aside class="border-t border-base-300 bg-base-200/50">
-  <div class="max-w-3xl mx-auto px-4 py-16">
-    <h2 class="text-xs font-mono tracking-wide-plus uppercase text-base-content/40 mb-8">Continue Reading</h2>
-    <div class="grid gap-6 sm:grid-cols-3">
-      
-      <a href="/posts/moving-to-mono/" class="group block p-5 rounded-lg border border-base-300 bg-base-100 hover:border-primary/40 transition-all duration-200">
-        <time class="text-2xs font-mono text-base-content/40" datetime="Thu Mar 26 2026 00:00:00 GMT+0000 (Coordinated Universal Time)">
-          2026, Mar 26
-        </time>
-        <h3 class="font-display font-bold mt-1.5 mb-2 group-hover:text-primary transition-colors duration-150">
-          Moving to a mono repo
-        </h3>
-        
-        
-        <div class="flex flex-wrap gap-1.5">
-          
-          <span class="text-2xs font-mono text-base-content/40">Software Engineering</span>
-          
-          <span class="text-2xs font-mono text-base-content/40">AI</span>
-          
-        </div>
-        
-      </a>
-      
-      <a href="/posts/ai-agents-and-system-complexity/" class="group block p-5 rounded-lg border border-base-300 bg-base-100 hover:border-primary/40 transition-all duration-200">
-        <time class="text-2xs font-mono text-base-content/40" datetime="Wed Jan 28 2026 00:00:00 GMT+0000 (Coordinated Universal Time)">
-          2026, Jan 28
-        </time>
-        <h3 class="font-display font-bold mt-1.5 mb-2 group-hover:text-primary transition-colors duration-150">
-          AI agents and battling system complexity
-        </h3>
-        
-        
-        <div class="flex flex-wrap gap-1.5">
-          
-          <span class="text-2xs font-mono text-base-content/40">AI</span>
-          
-          <span class="text-2xs font-mono text-base-content/40">Software Engineering</span>
-          
-        </div>
-        
-      </a>
-      
-      <a href="/posts/giving-claude-eyes/" class="group block p-5 rounded-lg border border-base-300 bg-base-100 hover:border-primary/40 transition-all duration-200">
-        <time class="text-2xs font-mono text-base-content/40" datetime="Wed May 27 2026 00:00:00 GMT+0000 (Coordinated Universal Time)">
-          2026, May 27
-        </time>
-        <h3 class="font-display font-bold mt-1.5 mb-2 group-hover:text-primary transition-colors duration-150">
-          Giving Claude Eyes
-        </h3>
-        
-        
-        <div class="flex flex-wrap gap-1.5">
-          
-          <span class="text-2xs font-mono text-base-content/40">AI</span>
-          
-          <span class="text-2xs font-mono text-base-content/40">Software Engineering</span>
-          
-          <span class="text-2xs font-mono text-base-content/40">Testing</span>
-          
-        </div>
-        
-      </a>
-      
-    </div>
-  </div>
-</aside>
-
-
-      </main>
-
-      <footer class="border-t border-base-300 py-10">
-        <div class="max-w-3xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p class="text-sm text-base-content/40 font-mono">
-            Kasper Dissing Bargsteen &copy; 2026
-          </p>
-          <div class="flex items-center gap-4">
-            <a href="https://github.com/bargsteen" class="text-base-content/30 hover:text-primary transition-colors duration-200" aria-label="GitHub">
-              <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-            </a>
-            <a href="https://linkedin.com/in/bargsteen" class="text-base-content/30 hover:text-primary transition-colors duration-200" aria-label="LinkedIn">
-              <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-            </a>
-            <span class="flex gap-1.5 ml-2">
-              <span class="w-2 h-2 rounded-full bg-primary/40"></span>
-              <span class="w-2 h-2 rounded-full bg-accent/40"></span>
-              <span class="w-2 h-2 rounded-full bg-secondary/40"></span>
-            </span>
-          </div>
-        </div>
-      </footer>
-
-    </div>
-
-    <script src="//instant.page/5.1.0" type="module" integrity="sha384-by67kQnR+pyfy8yWP4kPO12fHKRLHZPfEsiSXR8u2IKcTdxD805MGUXBzVPnkLHw"></script>
-  </body>
-  <script>
-    function toggleDarkMode() {
-      var isDark = localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
-      if (isDark) {
-        localStorage.theme = 'light';
-        document.documentElement.classList.remove('dark');
-        document.documentElement.setAttribute('data-theme', 'light');
-      } else {
-        localStorage.theme = 'dark';
-        document.documentElement.classList.add('dark');
-        document.documentElement.setAttribute('data-theme', 'dark');
-      }
-    }
-  </script>
-</html>
+</article><div class="after" data-astro-cid-ruv7hgo6><aside class="author" aria-label="About the author" data-astro-cid-hbs4ykhd><img src="/img/foto/kasper-avatar-160.jpg" srcset="/img/foto/kasper-avatar-160.jpg 1x, /img/foto/kasper-avatar-320.jpg 2x" width="80" height="80" alt="Kasper Bargsteen" loading="lazy" decoding="async" data-astro-cid-hbs4ykhd><div data-astro-cid-hbs4ykhd><p class="who" data-astro-cid-hbs4ykhd><a href="/about/" data-astro-cid-hbs4ykhd>Kasper <em data-astro-cid-hbs4ykhd>Bargsteen</em></a></p><p class="role" data-astro-cid-hbs4ykhd>AI engineer and co-founder of <a href="https://uerstattelig.ai" data-astro-cid-hbs4ykhd>Uerstattelig.ai</a></p><p class="mono links" data-astro-cid-hbs4ykhd><a href="/about/" data-astro-cid-hbs4ykhd>About</a><a href="mailto:kasper@uerstattelig.ai" title="kasper@uerstattelig.ai" data-astro-cid-hbs4ykhd>Email</a><a href="https://www.linkedin.com/in/bargsteen/" data-astro-cid-hbs4ykhd>LinkedIn</a></p></div></aside><section class="related" aria-labelledby="related-h" data-astro-cid-vrecybdq><h2 id="related-h" class="mono" data-astro-cid-vrecybdq>Continue reading</h2><ol data-astro-cid-vrecybdq><li data-astro-cid-vrecybdq><a href="/posts/giving-claude-eyes/" data-astro-cid-vrecybdq><time class="mono" datetime="2026-05-27" data-astro-cid-vrecybdq>27 May 2026</time><span class="title" data-astro-cid-vrecybdq>Giving Claude Eyes</span><span class="mono tags" data-astro-cid-vrecybdq>AI · Software engineering · Testing</span></a></li><li data-astro-cid-vrecybdq><a href="/posts/moving-to-mono/" data-astro-cid-vrecybdq><time class="mono" datetime="2026-03-26" data-astro-cid-vrecybdq>26 Mar 2026</time><span class="title" data-astro-cid-vrecybdq>Moving to a mono repo</span><span class="mono tags" data-astro-cid-vrecybdq>Software engineering · AI</span></a></li><li data-astro-cid-vrecybdq><a href="/posts/ai-agents-and-system-complexity/" data-astro-cid-vrecybdq><time class="mono" datetime="2026-01-28" data-astro-cid-vrecybdq>28 Jan 2026</time><span class="title" data-astro-cid-vrecybdq>AI agents and battling system complexity</span><span class="mono tags" data-astro-cid-vrecybdq>AI · Software engineering</span></a></li></ol></section><p class="mono back" data-astro-cid-ruv7hgo6><a href="/posts/" data-astro-cid-ruv7hgo6>← All posts</a></p></div></main><footer class="foot" data-astro-cid-z73i2dm2><div class="foot-inner" data-astro-cid-z73i2dm2><p class="foot-who" data-astro-cid-z73i2dm2><a href="/" data-astro-cid-z73i2dm2>Kasper <em data-astro-cid-z73i2dm2>Bargsteen</em></a><span data-astro-cid-z73i2dm2>AI engineer and co-founder of Uerstattelig.</span></p><a class="foot-cta" href="https://uerstattelig.ai" data-astro-cid-z73i2dm2>Go to Uerstattelig.ai <span aria-hidden="true" data-astro-cid-z73i2dm2>→</span></a><nav class="mono foot-links" data-astro-cid-z73i2dm2><a href="/posts/" data-astro-cid-z73i2dm2>Blog</a><a href="/about/" data-astro-cid-z73i2dm2>About</a><a href="mailto:kasper@uerstattelig.ai" title="kasper@uerstattelig.ai" data-astro-cid-z73i2dm2>Email</a><a href="/feed/feed.xml" data-astro-cid-z73i2dm2>RSS</a><a href="https://www.linkedin.com/in/bargsteen/" data-astro-cid-z73i2dm2>LinkedIn</a><a href="https://github.com/bargsteen" data-astro-cid-z73i2dm2>GitHub</a></nav></div></footer></body></html>
