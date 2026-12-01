@@ -1,0 +1,219 @@
+<!doctype html>
+<!--
+  PROTOTYPE, smid væk. Fire bud på forsiden af bargsteen.com, skift med ?variant=A..D
+  eller ← → / bjælken nederst. Ren statisk HTML, uafhængig af 11ty.
+  Kør: python -m http.server 8090 (fra repo-roden) → http://localhost:8090/prototype/forside/
+-->
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kasper Bargsteen · prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --wall: #B45635; --wall-deep: #8f3b24; --cream: #F4ECE0;
+    --ink: #17293A; --copper: #C08B4E; --paper: #EDE3CE; --paper-ink: #2A2418; --paper-muted: #6B5B3E;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { font-family: Archivo, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .variant:not(.on) { display: none !important; }
+
+  .mono { font-family: "IBM Plex Mono", monospace; letter-spacing: .09em; text-transform: uppercase; font-size: 11px; }
+
+  /* ───────── A · Plakaten: fuld flade, navnet nederst ───────── */
+  #A { position: relative; height: 100svh; min-height: 560px; overflow: hidden; color: var(--cream); background: var(--wall); }
+  #A picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform: scale(1.04); animation: a-zoom 2.4s cubic-bezier(.2,.7,.2,1) forwards; }
+  @keyframes a-zoom { to { transform: scale(1); } }
+  #A::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(60,18,8,.25) 0%, transparent 22%, transparent 55%, rgba(50,14,6,.72) 100%); }
+  #A .top, #A .bottom { position: absolute; left: clamp(20px, 4vw, 56px); right: clamp(20px, 4vw, 56px); z-index: 2; }
+  #A .top { top: 24px; display: flex; justify-content: space-between; }
+  #A .top a { text-decoration: none; opacity: .85; }
+  #A .top a:hover { opacity: 1; }
+  #A .bottom { bottom: clamp(28px, 5vh, 56px); display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; }
+  #A h1 { font-family: Fraunces, serif; font-weight: 300; font-size: clamp(56px, 11vw, 184px); line-height: .86; letter-spacing: -.035em; font-variation-settings: "opsz" 144; }
+  #A h1 em { font-style: italic; font-weight: 400; }
+  #A .role { margin-top: 18px; font-size: clamp(16px, 1.5vw, 20px); opacity: .92; }
+  #A .cta { display: inline-flex; gap: 10px; align-items: center; padding: 14px 22px; border: 1px solid rgba(244,236,224,.6); border-radius: 999px; text-decoration: none; font-weight: 600; backdrop-filter: blur(6px); background: rgba(80,22,10,.18); transition: background .2s, color .2s; white-space: nowrap; }
+  #A .cta:hover { background: var(--cream); color: var(--wall-deep); }
+  @media (max-width: 700px) { #A .bottom { grid-template-columns: 1fr; } #A picture img { object-position: 50% 20%; } }
+
+  /* ───────── B · Panelet: navnet hugget ind i væggens fordybning ───────── */
+  #B { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: var(--wall); }
+  #B .stage { position: absolute; left: 50%; top: 50%; width: max(100vw, 150svh); aspect-ratio: 3 / 2; transform: translate(-50%, -50%); }
+  #B .stage img { width: 100%; height: 100%; display: block; }
+  /* Panelet sidder ca. x 29–66 %, y 0–60 % af billedet; hovedet starter ved y≈29 %. */
+  #B .panel { position: absolute; left: 30.5%; width: 34.5%; top: 6%; height: 21%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+  #B .panel h1 { font-family: "EB Garamond", serif; font-weight: 500; font-size: 4.6vmax; line-height: 1; letter-spacing: .02em; color: #9a4128; text-shadow: -1px -1px 0 rgba(255,190,160,.35), 1px 1px 1px rgba(60,12,4,.55); }
+  #B .panel p { margin-top: .9vmax; font-family: "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .22em; font-size: .78vmax; color: #7a2e18; font-weight: 500; text-shadow: -1px -1px 0 rgba(255,190,160,.3); }
+  #B nav { position: absolute; z-index: 3; bottom: 28px; right: clamp(20px, 4vw, 48px); display: flex; flex-direction: column; align-items: flex-end; gap: 10px; color: var(--cream); }
+  #B nav a { text-decoration: none; font-family: "EB Garamond", serif; font-size: 22px; border-bottom: 1px solid rgba(244,236,224,.4); }
+  #B nav a:hover { border-color: var(--cream); }
+  #B nav .mono { opacity: .7; }
+  @media (max-aspect-ratio: 4/5) {
+    #B .panel { left: 50%; transform: translateX(-50%); width: 100vw; top: 3%; }
+    #B .panel h1 { font-size: 11vw; } #B .panel p { font-size: 2.4vw; }
+  }
+
+  /* ───────── C · Delt: væggen bliver til typografi ───────── */
+  #C { min-height: 100svh; display: grid; grid-template-columns: 1.05fr 1fr; background: var(--wall); color: var(--cream); }
+  #C .type { padding: clamp(28px, 5vw, 72px); display: flex; flex-direction: column; justify-content: space-between; gap: 48px; background:
+      radial-gradient(120% 80% at 0% 0%, rgba(255,170,130,.10), transparent 60%),
+      var(--wall); position: relative; }
+  #C .type::before { content: ""; position: absolute; inset: 0; opacity: .22; mix-blend-mode: multiply; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); pointer-events: none; }
+  #C .type > * { position: relative; }
+  #C h1 { font-family: Fraunces, serif; font-weight: 800; font-size: clamp(64px, 10.5vw, 200px); line-height: .82; letter-spacing: -.05em; font-variation-settings: "opsz" 144; color: var(--cream); }
+  #C h1 span { display: block; color: transparent; -webkit-text-stroke: 1.5px var(--cream); }
+  #C .lede { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.45; max-width: 30ch; }
+  #C .lede b { font-weight: 600; }
+  #C .links { display: flex; flex-wrap: wrap; gap: 10px 28px; }
+  #C .links a { text-decoration: none; font-weight: 500; padding-bottom: 3px; border-bottom: 2px solid rgba(244,236,224,.35); }
+  #C .links a.main { border-color: var(--cream); }
+  #C .links a:hover { border-color: var(--cream); }
+  #C .photo { position: relative; overflow: hidden; }
+  #C .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 25%; }
+  @media (max-width: 800px) {
+    #C { grid-template-columns: 1fr; }
+    #C .photo { order: -1; height: 62svh; }
+    #C h1 { font-size: 22vw; }
+  }
+
+  /* ───────── D · Pladen: visitkort i Uerstattelig-familien, med skrifter ───────── */
+  #D { min-height: 100svh; background: var(--paper); color: var(--paper-ink); }
+  #D .wrap { max-width: 1180px; margin: 0 auto; padding: clamp(24px, 5vw, 72px) clamp(20px, 4vw, 48px) 120px; display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
+  #D figure { border: 1px solid #B8A780; padding: 14px; background: #f3ead8; box-shadow: 0 1px 0 #fff8 inset; }
+  #D figure img { display: block; width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; object-position: 50% 30%; filter: saturate(.92) contrast(1.02); }
+  #D figcaption { display: flex; justify-content: space-between; margin-top: 12px; color: #4A3E28; }
+  #D .text { padding-top: 8px; }
+  #D .eyebrow { color: #80592E; }
+  #D h1 { margin-top: 14px; font-family: "EB Garamond", serif; font-weight: 500; font-size: clamp(48px, 6vw, 84px); line-height: 1; letter-spacing: -.02em; }
+  #D .role { margin-top: 10px; font-family: "EB Garamond", serif; font-style: italic; font-size: 24px; color: var(--paper-muted); }
+  #D .bio { margin-top: 24px; font-size: 17px; line-height: 1.6; max-width: 42ch; }
+  #D .btn { margin-top: 28px; display: inline-flex; gap: 10px; padding: 14px 22px; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 600; border-radius: 4px; }
+  #D .btn:hover { background: #223850; }
+  #D .writing { margin-top: 48px; border-top: 1px solid #B8A780; padding-top: 18px; }
+  #D .writing ol { list-style: none; margin-top: 12px; }
+  #D .writing li { display: grid; grid-template-columns: 70px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px dotted #B8A780; }
+  #D .writing li a { text-decoration: none; font-family: "EB Garamond", serif; font-size: 20px; }
+  #D .writing li a:hover { color: #80592E; }
+  #D .writing .all { display: inline-block; margin-top: 14px; color: #80592E; }
+  #D .elsewhere { margin-top: 32px; display: flex; gap: 20px; color: var(--paper-muted); }
+  @media (max-width: 860px) { #D .wrap { grid-template-columns: 1fr; } }
+
+  /* ───────── Prototype-bjælke (ikke en del af designet) ───────── */
+  #proto-bar { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 999; display: flex; align-items: center; gap: 4px; padding: 6px; background: #111; color: #fff; border-radius: 999px; box-shadow: 0 6px 24px rgba(0,0,0,.35); font: 500 13px/1 system-ui, sans-serif; }
+  #proto-bar button { all: unset; cursor: pointer; padding: 8px 12px; border-radius: 999px; }
+  #proto-bar button:hover { background: #333; }
+  #proto-bar span { padding: 0 10px; min-width: 150px; text-align: center; }
+</style>
+</head>
+<body>
+
+<!-- A -->
+<section class="variant" id="A" data-name="Plakaten">
+  <picture>
+    <source media="(max-aspect-ratio: 4/5)" srcset="/img/forside/kasper-portraet.jpg">
+    <img src="/img/forside/kasper-2400.jpg" alt="Kasper Bargsteen foran en rød væg">
+  </picture>
+  <div class="top mono"><span>bargsteen.com</span><a href="/posts/">Skrifter</a></div>
+  <div class="bottom">
+    <div>
+      <h1>Kasper<br><em>Bargsteen</em></h1>
+      <p class="role">AI-ingeniør og medstifter af Uerstattelig</p>
+    </div>
+    <a class="cta" href="https://uerstattelig.ai">Gå til Uerstattelig.ai →</a>
+  </div>
+</section>
+
+<!-- B -->
+<section class="variant" id="B" data-name="Panelet">
+  <div class="stage">
+    <img src="/img/forside/kasper-2400.jpg" alt="Kasper Bargsteen foran en rød væg">
+    <div class="panel">
+      <h1>Kasper Bargsteen</h1>
+      <p>AI-ingeniør · Uerstattelig</p>
+    </div>
+  </div>
+  <nav>
+    <a href="https://uerstattelig.ai">Uerstattelig.ai →</a>
+    <a class="mono" href="/posts/">Skrifter</a>
+  </nav>
+</section>
+
+<!-- C -->
+<section class="variant" id="C" data-name="Delt">
+  <div class="type">
+    <span class="mono">bargsteen.com</span>
+    <div>
+      <h1>Kasper<span>Bargsteen</span></h1>
+    </div>
+    <div>
+      <p class="lede">Ingeniør. Jeg lærer AI det, den er god til, og hjælper mennesker med at blive <b>uerstattelige</b>.</p>
+      <div class="links" style="margin-top: 28px">
+        <a class="main" href="https://uerstattelig.ai">Uerstattelig.ai</a>
+        <a href="/posts/">Skrifter</a>
+        <a href="https://www.linkedin.com/in/bargsteen/">LinkedIn</a>
+        <a href="https://github.com/bargsteen">GitHub</a>
+      </div>
+    </div>
+  </div>
+  <div class="photo"><img src="/img/forside/kasper-portraet.jpg" alt="Kasper Bargsteen foran en rød væg"></div>
+</section>
+
+<!-- D -->
+<section class="variant" id="D" data-name="Pladen">
+  <div class="wrap">
+    <figure>
+      <img src="/img/forside/kasper-1400.jpg" alt="Kasper Bargsteen foran en rød væg">
+      <figcaption class="mono"><span>Pl. I</span><span>Kasper Bargsteen</span></figcaption>
+    </figure>
+    <div class="text">
+      <p class="mono eyebrow">Ingeniør · Medstifter</p>
+      <h1>Kasper Bargsteen</h1>
+      <p class="role">AI-ingeniør hos Uerstattelig</p>
+      <p class="bio">Jeg har bygget software i mange år og laver nu Uerstattelig sammen med Jakob Lovas: oplæg, workshops og forløb der hjælper mennesker og virksomheder med at blive uerstattelige i AI-alderen.</p>
+      <a class="btn" href="https://uerstattelig.ai">Uerstattelig.ai →</a>
+      <div class="writing">
+        <p class="mono eyebrow">Skrifter (på engelsk)</p>
+        <ol>
+          <li><span class="mono">Maj 26</span><a href="/posts/giving-claude-eyes/">Giving Claude Eyes</a></li>
+          <li><span class="mono">Mar 26</span><a href="/posts/representing-uncertainty-in-planning-tools/">The lie of the progress bar</a></li>
+          <li><span class="mono">Mar 26</span><a href="/posts/stop-looking-at-the-code/">Stop looking at the code?</a></li>
+          <li><span class="mono">Jan 26</span><a href="/posts/ai-agents-and-system-complexity/">AI agents and battling system complexity</a></li>
+        </ol>
+        <a class="mono all" href="/posts/">Alle skrifter →</a>
+      </div>
+      <div class="elsewhere mono">
+        <a href="https://www.linkedin.com/in/bargsteen/">LinkedIn</a>
+        <a href="https://github.com/bargsteen">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="proto-bar"><button id="prev">←</button><span id="label"></span><button id="next">→</button></div>
+<script>
+  const keys = [...document.querySelectorAll('.variant')].map(s => s.id);
+  const show = k => {
+    if (!keys.includes(k)) k = keys[0];
+    document.querySelectorAll('.variant').forEach(s => s.classList.toggle('on', s.id === k));
+    document.getElementById('label').textContent = `${k} (${document.getElementById(k).dataset.name})`;
+    const u = new URL(location); u.searchParams.set('variant', k); history.replaceState(null, '', u);
+    window.scrollTo(0, 0);
+  };
+  const step = d => { const c = new URL(location).searchParams.get('variant') || keys[0]; show(keys[(keys.indexOf(c) + d + keys.length) % keys.length]); };
+  document.getElementById('prev').onclick = () => step(-1);
+  document.getElementById('next').onclick = () => step(1);
+  addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea,[contenteditable]')) return;
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
+  });
+  show(new URL(location).searchParams.get('variant') || 'A');
+</script>
+</body>
+</html>
